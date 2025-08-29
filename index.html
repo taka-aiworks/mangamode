@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>漫画モード（モック）</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    .header { border: 1px solid #000; padding: 8px; display: flex; justify-content: space-between; }
+    .tabs span { margin-right: 16px; cursor: pointer; }
+    .section { border: 1px solid #ccc; margin: 10px 0; padding: 10px; }
+    .output { border: 1px solid #000; padding: 10px; margin-top: 20px; }
+    .btns button { margin-right: 8px; }
+    .fold { cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="tabs">
+    <span>漫画モード</span>
+    <span>基本情報</span>
+    <span>学習</span>
+    <span>量産</span>
+    <span>設定</span>
+  </div>
+  <div>状態: 内蔵辞書 / NSFW: [OFF]</div>
+</div>
+
+<div class="section">
+  <h3>キャラ基礎：使用方式</h3>
+  <label><input type="radio" name="base" /> C: 使わない（完全自由）</label><br>
+  <label><input type="radio" name="base" /> B: コア＋服を使う（年齢/性別/髪型/髪色/瞳色/肌＋服/靴/色） ← 推奨</label>
+  <div style="margin-left:20px; font-size:90%;">
+    - コア（固定）: gender, age-range, hairstyle, hair color, eye color, skin tone<br>
+    - 服（固定）: top, bottom/skirt, dress（どちらか）, shoes<br>
+    - 色（固定）: top / bottom / shoes の色ピッカー + 文字タグ表示
+  </div>
+</div>
+
+<div class="section">
+  <h3 class="fold">LoRA（任意） ▼</h3>
+  <label><input type="checkbox" /> LoRAを使う</label><br>
+  LoRAタグ: <input type="text" placeholder="<lora:____:0.8>" /><br>
+  重み: <input type="range" min="0.4" max="1.2" step="0.1" value="0.8" /><br>
+  <small>メモ: 効かない時は重み↓ or 基礎タグ弱め</small>
+</div>
+
+<div class="section">
+  <h3>漫画パラメータ</h3>
+  <div>▾ 感情（必須）: 喜び / 怒り / 悲しみ / 驚き / 恥じらい / 真剣 / 困惑 / 安心</div>
+  <div>▾ 表情: neutral / smiling / laughing / crying / ...</div>
+  <div>▾ 補助表情: blushing / sweatdrop / pale / ...</div>
+  <div>▾ 目: open / closed / half-closed / ...</div>
+  <div>▾ 口: closed / smiling mouth / open / ...</div>
+  <div>▾ 手の演出: waving / pointing / wiping tears / ...</div>
+  <div>▾ ポーズ: standing / sitting / walking / ...</div>
+  <div>▾ 構図: full body / waist up / bust / ...</div>
+  <div>▾ 体の向き: facing front / left / right / ...</div>
+  <div>▾ カメラワーク: front view / high angle / ...</div>
+  <div>▾ 視線: at viewer / away / down / up</div>
+  <div>▾ 小物: smartphone / book / food / ...</div>
+  <div>▾ 効果演出: speed lines / impact lines / glow / ...</div>
+  <div>▾ NSFW（折りたたみ・初期OFF）</div>
+</div>
+
+<div class="output">
+  <h3>出力エリア</h3>
+  <div><b>Prompt:</b><br>
+    solo, 1girl, &lt;lora:...&gt;（任意）, ...（各選択の合成）
+  </div>
+  <div><b>Negative:</b><br>
+    bad hands, bad anatomy, extra fingers, ...
+  </div>
+  <div class="btns">
+    <button>全部をコピー</button>
+    <button>Promptだけ</button>
+    <button>Negativeだけ</button>
+  </div>
+</div>
+
+</body>
+</html>
